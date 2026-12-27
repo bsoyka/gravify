@@ -49,7 +49,8 @@ class AvatarGenerator:
         if initials is not None and name is not None:
             raise InitialsAndNameError
         self.initials = initials
-        self.name = name
+        if name is not None:
+            self.name = name
 
     @property
     def initials(self) -> str | None:
