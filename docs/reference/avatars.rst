@@ -5,7 +5,7 @@ Generator class
 ---------------
 
 .. autoclass:: gravify.AvatarGenerator
-    :members: generate_url
+    :members: generate_url, download_image
     :special-members: __init__
 
 Option enums

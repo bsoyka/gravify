@@ -37,3 +37,17 @@ You can pass the following parameters to the :class:`~gravify.AvatarGenerator` c
 * **force_default**: Whether to force the default image to be used even if the user has a Gravatar avatar. The default is `False`.
 * **rating**: The rating of the avatar. (Users can define multiple avatars for their profile of various content ratings.) You can pass a member of the :class:`gravify.avatars.Rating` enum. The default is :attr:`gravify.avatars.Rating.G`.
 * **initials** or **name**: The initials or name to use for the avatar, if you set the default image to :attr:`~gravify.avatars.DefaultImage.INITIALS`.
+
+Downloading an avatar
+---------------------
+
+Use :meth:`~gravify.AvatarGenerator.download_image` to fetch the image as bytes.
+It uses the same options as :meth:`~gravify.AvatarGenerator.generate_url`.
+
+.. code-block:: python
+
+    from gravify import AvatarGenerator
+
+    image = AvatarGenerator(size=128).download_image('hello@example.com')
+
+An unsuccessful HTTP response raises `httpx.HTTPStatusError`.

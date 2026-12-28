@@ -3,6 +3,8 @@
 from typing import cast
 from urllib.parse import urlencode
 
+import httpx
+
 from gravify.avatars.exceptions import (
     InitialsAndNameError,
     InitialsDefaultImageNotSetError,
@@ -131,3 +133,16 @@ class AvatarGenerator:
         if query_string := urlencode(self._generate_parameters()):
             url += f'?{query_string}'
         return url
+
+    def download_image(self, email: str) -> bytes:
+        """Download the avatar using this generator's options.
+
+        Args:
+            email: The email address associated with the avatar.
+
+        Returns:
+            The image content as bytes.
+        """
+        response = httpx.get(self.generate_url(email), follow_redirects=True)
+        response.raise_for_status()
+        return response.content
