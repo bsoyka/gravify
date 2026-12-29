@@ -7,7 +7,11 @@ https://www.sphinx-doc.org/en/master/usage/configuration.html
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
+from enum_tools.documentation import document_enum
+from sphinx.application import Sphinx
+
 from gravify import __version__
+from gravify.avatars import DefaultImage, Rating
 
 project = 'Gravify'
 copyright = '2025 Benjamin Soyka'  # noqa: A001
@@ -35,3 +39,9 @@ html_theme = 'alabaster'
 html_static_path: list[str] = [
     # '_static'
 ]
+
+
+def setup(_app: Sphinx) -> None:
+    """Expose enum member docstrings to autoenum during the docs build."""
+    document_enum(DefaultImage)
+    document_enum(Rating)
